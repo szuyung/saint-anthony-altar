@@ -118,10 +118,16 @@ nav#tabs .count.gold{background:var(--gold)}
   .stage .statue-wrap{transition:none}
   section.page.active{animation:none}
 }
-/* 獻禮/威脅雙欄開關 */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow)}
-.group h3{text-align:center;margin:2px 0 10px;letter-spacing:.3em;text-indent:.3em;color:var(--accent)}
+/* 獻禮/威脅/尋求指引手風琴 */
+.accordion{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.acc-btn{width:100%;min-height:56px;display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow);color:var(--text);cursor:pointer}
+.acc-btn .acc-txt{flex:1;min-width:0}
+.acc-title{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.15rem;font-weight:700;color:var(--accent);letter-spacing:.2em}
+.acc-sub{color:var(--muted);font-size:.85rem;margin-top:2px;line-height:1.4}
+.acc-arrow{flex:none;color:var(--accent);font-size:1rem;transition:transform .25s}
+.acc-btn[aria-expanded="true"] .acc-arrow{transform:rotate(180deg)}
+.acc-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px 14px;box-shadow:var(--shadow);margin-top:8px}
+.dice-inner{padding-top:8px}
 .switch-row{display:flex;align-items:flex-start;gap:9px;padding:9px 2px;border-top:1px dashed var(--line)}
 .switch-row:first-of-type{border-top:none}
 .switch-row .txt{flex:1;min-width:0}
@@ -205,7 +211,7 @@ const THREAT_SWITCHES=[
 ["babyTaken","拿走聖嬰","拿走聖嬰在一旁面壁，事成歸還","聖嬰已被拿走面壁。事成之後，記得歸還聖嬰。","聖嬰已歸還，謝謝聖安東尼。"]];
 const TABS=[["altar","祭壇","🕯️"],["petition","請願與還願","✉️"],["novena","九日敬禮","📿"]];
 
-let tab="altar", diceQuestion="", enlargedOffer=null, petitionCategory="lost", thanksKind="flowers", focusDay=null, confirmKey=null, toastTimer=null, thanksFormOpen=false;
+let tab="altar", diceQuestion="", enlargedOffer=null, openPanel=null, petitionCategory="lost", thanksKind="flowers", focusDay=null, confirmKey=null, toastTimer=null, thanksFormOpen=false;
 let state=load();
 function defaultState(){return{altar:{water:false,candleLeft:false,candleRight:false,lily:false,bread:false,facingWall:false,bound:false,inverted:false,babyTaken:false,thirteenReminder:true},petitions:[],novenas:[],thanksgivings:[],planetaryLocation:{name:"臺北",lat:25.033,lon:121.565,tz:"Asia/Taipei",custom:false},diceRolls:[]};}
 function migrate(p){
@@ -447,7 +453,7 @@ function diceHTML(){
       ?'<button type="button" class="btn small danger" data-dice-del-confirm="'+r.id+'">確定刪除？</button><button type="button" class="btn small" data-cancel="1">取消</button>'
       :'<button type="button" class="btn small danger" data-dice-del="'+r.id+'">刪除</button>')
     +"</div></div>").join("");
-  return '<div class="card dice-card"><h2>指引骰</h2>'
+  return '<div class="dice-inner">'
     +'<div class="muted small">請求聖安東尼指引的三顆占星骰：行星 × 星座 × 宮位。</div>'
     +'<label>請願／問題（可留空）</label><input type="text" id="diceQuestion" placeholder="例如：遺失的鑰匙會在哪裡找到？" value="'+esc(diceQuestion)+'">'
     +'<div style="height:10px"></div><button type="button" class="btn primary wide" id="diceRollBtn">請聖安東尼指引</button>'
@@ -487,6 +493,28 @@ setInterval(()=>{
   }
 },30000);
 
+function accordionHTML(a,activeThreats){
+  const offered=[];
+  if(a.water)offered.push("水");
+  if(a.candleLeft&&a.candleRight)offered.push("蠟燭");else if(a.candleLeft||a.candleRight)offered.push("一支蠟燭");
+  if(a.lily)offered.push("百合");
+  if(a.bread)offered.push("麵包");
+  const items=[
+    ["offer","獻禮",offered.length?offered.join("、")+"已獻上":"尚未獻禮",
+      OFFER_SWITCHES.map(([k,n,d])=>switchHTML(k,n,d,k==="candle"?(a.candleLeft&&a.candleRight):a[k])).join("")],
+    ["threat","威脅",activeThreats.length?activeThreats.map(([,n])=>n+"中").join("、"):"未使用威脅",
+      THREAT_SWITCHES.map(([k,n,d])=>switchHTML(k,n,d,a[k])).join("")],
+    ["dice","尋求指引","擲指引骰，請聖安東尼指引",diceHTML()]
+  ];
+  return '<div class="accordion">'+items.map(([key,title,sub,content])=>{
+    const open=openPanel===key;
+    return '<div class="acc-item"><button type="button" class="acc-btn" data-acc="'+key+'" aria-expanded="'+open+'" aria-controls="acc-panel-'+key+'">'
+      +'<span class="acc-txt"><span class="acc-title">'+title+'</span><div class="acc-sub">'+esc(sub)+'</div></span>'
+      +'<span class="acc-arrow" aria-hidden="true">▾</span></button>'
+      +(open?'<div class="acc-panel" id="acc-panel-'+key+'">'+content+'</div>':"")
+      +'</div>';
+  }).join("")+'</div>';
+}
 function renderAltar(){
   const a=state.altar,rem=reminderInfo();
   const statueSrc=a.facingWall?(a.babyTaken?IMAGES.backNoChild:IMAGES.back):(a.babyTaken?IMAGES.noChild:IMAGES.front);
@@ -508,13 +536,9 @@ function renderAltar(){
     offerRow+offerBig+
     (notes?'<div class="notes">'+notes+'</div>':"")+
   '</div>'+
-  diceHTML()+(a.thirteenReminder&&rem.today?'<div class="reminder-card" role="status">'+esc(rem.todayText)+'</div>':"")+
+  (a.thirteenReminder&&rem.today?'<div class="reminder-card" role="status">'+esc(rem.todayText)+'</div>':"")+
   (activeThreats.length?'<div class="card threat-card"><h2>威脅進行中</h2>'+activeThreats.map(([k,n])=>'<div class="switch-row"><div class="txt"><div class="name">'+n+'中</div><div class="desc">事成之後，記得解除並還願。</div></div><button type="button" class="btn small" data-release="'+k+'">解除</button></div>').join("")+'</div>':"")+
-  '<div class="two-col"><div class="group"><h3>獻禮</h3>'+
-    OFFER_SWITCHES.map(([k,n,d])=>switchHTML(k,n,d,k==="candle"?(a.candleLeft&&a.candleRight):a[k])).join("")+
-  '</div><div class="group"><h3>威脅</h3>'+
-    THREAT_SWITCHES.map(([k,n,d])=>switchHTML(k,n,d,a[k])).join("")+
-  '</div></div>'+
+  accordionHTML(a,activeThreats)+
   '<div style="height:14px"></div><button type="button" class="btn primary wide" data-goto="petition">寫下請願，壓在聖像之下</button>'+
   '</section>';
 }
@@ -662,6 +686,9 @@ function bind(){
   document.querySelectorAll("[data-offer]").forEach(btn=>btn.addEventListener("click",()=>{enlargedOffer=btn.dataset.offer;render();}));
   const big=document.querySelector("[data-offer-big]");
   if(big)big.addEventListener("click",()=>{enlargedOffer=null;render();});
+  document.querySelectorAll("[data-acc]").forEach(btn=>btn.addEventListener("click",()=>{
+    openPanel=openPanel===btn.dataset.acc?null:btn.dataset.acc;render();
+  }));
   document.querySelectorAll("[data-release]").forEach(btn=>btn.addEventListener("click",()=>setThreat(btn.dataset.release,false)));
   document.querySelectorAll("[data-goto]").forEach(btn=>btn.addEventListener("click",()=>{tab=btn.dataset.goto;render();window.scrollTo(0,0);}));
   document.querySelectorAll("[data-cat]").forEach(btn=>btn.addEventListener("click",()=>{petitionCategory=btn.dataset.cat;render();const t=document.getElementById("pContent");if(t)t.focus();}));
