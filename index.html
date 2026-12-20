@@ -150,6 +150,28 @@ details.prayer summary{cursor:pointer;font-family:"Noto Serif TC","Songti TC",se
 details.prayer .occasion{color:var(--muted);font-size:.85rem;margin-top:2px}
 details.prayer p{white-space:pre-line;margin:10px 0 4px}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1}
+/* 行星時與指引骰（祭壇頁） */
+button{min-height:48px}
+input,select,textarea{font-size:16px}
+.ph-card{padding:12px 16px}
+.ph-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ph-title{font-size:1.05rem;color:var(--accent);letter-spacing:.12em;font-weight:700}
+.ph-now{font-size:1.25rem;font-weight:700}
+.ph-time{color:var(--muted);font-size:.92rem}
+.ph-tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;border:1px solid var(--ok);color:var(--ok)}
+.ph-tag.no{border-color:var(--danger);color:var(--danger)}
+.ph-sub{margin-top:4px;font-size:.92rem}
+details.ph-details{margin-top:8px;border-top:1px solid var(--line)}
+details.ph-details summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--accent);font-weight:600}
+.ph-sec{margin:12px 0}
+.ph-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:7px 8px;border-radius:10px;font-size:.9rem}
+.ph-row.current{background:var(--surface2);outline:1px solid var(--gold)}
+.ph-when{color:var(--muted);min-width:5.2em}
+.ph-planet{font-weight:700;min-width:3.6em}
+.ph-good{flex-basis:100%;color:var(--muted);font-size:.86rem}
+.dice-faces{display:flex;gap:10px;justify-content:center;margin:14px 0 8px;flex-wrap:wrap}
+.die{display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:64px;padding:8px 12px;border:1px solid var(--gold);border-radius:14px;background:var(--surface2);font-family:"Noto Serif TC","Songti TC",serif;font-size:1.08rem;font-weight:700;box-shadow:var(--shadow)}
+.dice-reading{font-size:1.02rem;line-height:1.8;margin:8px 0}
 </style>
 </head>
 <body>
@@ -193,9 +215,9 @@ const THREAT_SWITCHES=[
 ["babyTaken","拿走聖嬰","拿走聖嬰在一旁面壁，事成歸還","聖嬰已被拿走面壁。事成之後，記得歸還聖嬰。","聖嬰已歸還，謝謝聖安東尼。"]];
 const TABS=[["altar","祭壇","🕯️"],["petition","請願","✉️"],["novena","九日敬禮","📿"],["prayers","祈禱文","📖"],["thanks","還願","🌸"]];
 
-let tab="altar", enlargedOffer=null, petitionCategory="lost", thanksKind="flowers", focusDay=null, confirmKey=null, toastTimer=null;
+let tab="altar", diceQuestion="", enlargedOffer=null, petitionCategory="lost", thanksKind="flowers", focusDay=null, confirmKey=null, toastTimer=null;
 let state=load();
-function defaultState(){return{altar:{water:false,candleLeft:false,candleRight:false,lily:false,bread:false,facingWall:false,bound:false,inverted:false,babyTaken:false,thirteenReminder:true},petitions:[],novenas:[],thanksgivings:[]};}
+function defaultState(){return{altar:{water:false,candleLeft:false,candleRight:false,lily:false,bread:false,facingWall:false,bound:false,inverted:false,babyTaken:false,thirteenReminder:true},petitions:[],novenas:[],thanksgivings:[],planetaryLocation:{name:"臺北",lat:25.033,lon:121.565,tz:"Asia/Taipei",custom:false},diceRolls:[]};}
 function migrate(p){
   const base=defaultState(),a=Object.assign({},base.altar,p.altar||{});
   if(p.altar&&"candle"in p.altar&&!("candleLeft"in p.altar)){a.candleLeft=!!p.altar.candle;a.candleRight=!!p.altar.candle;}
@@ -203,7 +225,8 @@ function migrate(p){
   if(a.thirteenReminder===undefined)a.thirteenReminder=true;
   const novenas=(p.novenas||[]).map(n=>({...n,days:(n.days||[]).map(d=>({date:d.date,checkedAt:d.checkedAt||(d.done?new Date().toISOString():null),note:d.note||""}))}));
   const thanksgivings=(p.thanksgivings||[]).map(t=>({...t,kind:t.kind==="money"?"alms":t.kind}));
-  return{altar:a,petitions:p.petitions||[],novenas,thanksgivings};
+  const loc=(p.planetaryLocation&&isFinite(p.planetaryLocation.lat)&&isFinite(p.planetaryLocation.lon)&&p.planetaryLocation.tz)?p.planetaryLocation:base.planetaryLocation;
+  return{altar:a,petitions:p.petitions||[],novenas,thanksgivings,planetaryLocation:loc,diceRolls:Array.isArray(p.diceRolls)?p.diceRolls:[]};
 }
 function load(){try{const r=localStorage.getItem(STORE_KEY);return r?migrate(JSON.parse(r)):defaultState();}catch(e){return defaultState();}}
 function save(){localStorage.setItem(STORE_KEY,JSON.stringify(state));}
@@ -273,6 +296,207 @@ function renderTabs(){
     return '<button type="button" role="tab" data-tab="'+key+'" aria-selected="'+(tab===key)+'" aria-label="'+label+'"><span class="ico" aria-hidden="true">'+ico+'</span>'+label+badge+'</button>';
   }).join("");
 }
+
+/* ===== 行星時與指引骰（祭壇頁） ===== */
+const PH_PRESETS=[
+  ["臺北",25.033,121.565,"Asia/Taipei"],["臺中",24.137,120.686,"Asia/Taipei"],
+  ["高雄",22.627,120.301,"Asia/Taipei"],["香港",22.319,114.169,"Asia/Hong_Kong"],
+  ["東京",35.676,139.650,"Asia/Tokyo"],["新加坡",1.352,103.820,"Asia/Singapore"]];
+const CHALDEAN=["土星","木星","火星","太陽","金星","水星","月亮"];
+const DAY_RULERS=["太陽","月亮","火星","水星","木星","金星","土星"]; /* 週日..週六 */
+const PLANET_INFO={
+  "太陽":{ok:true,good:"名望、貴人相助、光明正大之事",note:"燭光與意向都宜坦蕩呈上"},
+  "月亮":{ok:true,good:"尋人、家庭、情感之事",note:"宜溫柔祈禱、獻水靜心"},
+  "火星":{ok:false,good:"勇氣與決斷（溫和請願較不適合）",note:"若求突破阻礙可用，溫和請願建議等下一個吉時"},
+  "水星":{ok:true,good:"尋回失物、訊息、溝通之事",note:"最適合向聖安東尼求尋回失物與音訊"},
+  "木星":{ok:true,good:"財運、貴人、擴展之事",note:"宜許下施捨還願的承諾"},
+  "金星":{ok:true,good:"愛情、和好、獻花還願",note:"宜獻百合、為感情與和好祈禱"},
+  "土星":{ok:false,good:"忍耐、債務、長輩之事（一般請願較不適合）",note:"宜沉澱反省，或為長輩與債務之事祈禱"}};
+function sunTimesUTC(y,m,d,lat,lon){
+  /* NOAA 太陽位置演算法，回傳該曆日日出/日落的 UTC 毫秒 */
+  function calc(atMs){
+    const JD=atMs/86400000+2440587.5,T=(JD-2451545)/36525,rad=Math.PI/180;
+    let L0=(280.46646+T*(36000.76983+0.0003032*T))%360;if(L0<0)L0+=360;
+    const M=357.52911+T*(35999.05029-0.0001537*T);
+    const e=0.016708634-T*(0.000042037+0.0000001267*T);
+    const C=Math.sin(M*rad)*(1.914602-T*(0.004817+0.000014*T))
+      +Math.sin(2*M*rad)*(0.019993-0.000101*T)+Math.sin(3*M*rad)*0.000289;
+    const trueLong=L0+C,omega=125.04-1934.136*T;
+    const lambda=trueLong-0.00569-0.00478*Math.sin(omega*rad);
+    const eps0=23+(26+((21.448-T*(46.815+T*(0.00059-T*0.001813)))/60))/60;
+    const eps=eps0+0.00256*Math.cos(omega*rad);
+    const decl=Math.asin(Math.sin(eps*rad)*Math.sin(lambda*rad))/rad;
+    const yv=Math.pow(Math.tan(eps/2*rad),2);
+    const eqTime=4/rad*(yv*Math.sin(2*L0*rad)-2*e*Math.sin(M*rad)
+      +4*e*yv*Math.sin(M*rad)*Math.cos(2*L0*rad)
+      -0.5*yv*yv*Math.sin(4*L0*rad)-1.25*e*e*Math.sin(2*M*rad));
+    const cosH=Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(decl*rad))
+      -Math.tan(lat*rad)*Math.tan(decl*rad);
+    const H=Math.acos(Math.max(-1,Math.min(1,cosH)))/rad;
+    const noonMin=720-4*lon-eqTime; /* UTC 分鐘 */
+    return{sunriseMin:noonMin-4*H,sunsetMin:noonMin+4*H};
+  }
+  const base=Date.UTC(y,m-1,d);
+  let r=calc(base+12*3600000);
+  r=calc(base+r.sunriseMin*60000); /* 以日出時刻再精算一次 */
+  return{sunrise:base+r.sunriseMin*60000,sunset:base+r.sunsetMin*60000};
+}
+function tzDateParts(ms,tz){
+  const p=new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(ms));
+  const o={};p.forEach(x=>o[x.type]=x.value);
+  return{y:+o.year,m:+o.month,d:+o.day};
+}
+function fmtTimeTZ(ms,tz){
+  return new Intl.DateTimeFormat("zh-TW",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(ms));
+}
+function planetaryDay(y,m,d,loc){
+  /* 回傳該曆日（日出起算）的 24 個行星時 */
+  const t=sunTimesUTC(y,m,d,loc.lat,loc.lon);
+  const nd=new Date(Date.UTC(y,m-1,d)+86400000);
+  const t2=sunTimesUTC(nd.getUTCFullYear(),nd.getUTCMonth()+1,nd.getUTCDate(),loc.lat,loc.lon);
+  const weekday=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  const ruler=DAY_RULERS[weekday],startIdx=CHALDEAN.indexOf(ruler);
+  const dayLen=(t.sunset-t.sunrise)/12,nightLen=(t2.sunrise-t.sunset)/12,hours=[];
+  for(let i=0;i<24;i++){
+    const isDay=i<12,n=isDay?i:i-12;
+    const start=isDay?t.sunrise+n*dayLen:t.sunset+n*nightLen;
+    const end=isDay?t.sunrise+(n+1)*dayLen:t.sunset+(n+1)*nightLen;
+    hours.push({planet:CHALDEAN[(startIdx+i)%7],start,end,isDay,index:n+1});
+  }
+  return{hours,sunrise:t.sunrise,sunset:t.sunset,ruler,weekday};
+}
+function planetaryNow(loc,nowMs){
+  nowMs=nowMs||Date.now();
+  const p=tzDateParts(nowMs,loc.tz);
+  let pd=planetaryDay(p.y,p.m,p.d,loc);
+  if(nowMs<pd.sunrise){ /* 還沒日出，屬前一天的行星日（夜晚時辰） */
+    const prev=new Date(Date.UTC(p.y,p.m-1,p.d)-86400000);
+    pd=planetaryDay(prev.getUTCFullYear(),prev.getUTCMonth()+1,prev.getUTCDate(),loc);
+  }
+  let idx=pd.hours.findIndex(h=>nowMs>=h.start&&nowMs<h.end);
+  if(idx<0)idx=23;
+  return{day:pd,idx,current:pd.hours[idx]};
+}
+function phRow(h,loc,isCurrent){
+  const info=PLANET_INFO[h.planet];
+  return '<div class="ph-row'+(isCurrent?" current":"")+'"><span class="ph-when">'+(h.isDay?"白天":"夜晚")+"第"+h.index+"時</span>"
+    +'<span class="ph-planet">'+h.planet+"時</span>"
+    +'<span class="ph-time">'+fmtTimeTZ(h.start,loc.tz)+"–"+fmtTimeTZ(h.end,loc.tz)+"</span>"
+    +'<span class="ph-tag '+(info.ok?"ok":"no")+'">'+(info.ok?"適合祭祀請願":"較不適合")+"</span>"
+    +'<span class="ph-good">適合求：'+esc(info.good)+"</span></div>";
+}
+function phSummaryHTML(){
+  const loc=state.planetaryLocation,now=planetaryNow(loc),h=now.current,info=PLANET_INFO[h.planet];
+  return '<div class="ph-main"><span class="ph-title serif">行星時</span>'
+    +'<span class="ph-now">'+h.planet+"時</span>"
+    +'<span class="ph-time">'+fmtTimeTZ(h.start,loc.tz)+"–"+fmtTimeTZ(h.end,loc.tz)+"</span>"
+    +'<span class="ph-tag '+(info.ok?"ok":"no")+'">'+(info.ok?"適合祭祀請願":"較不適合祭祀請願")+"</span></div>"
+    +'<div class="ph-sub">適合求：'+esc(info.good)+"。"+esc(info.note)+"（民俗參考）· "+esc(loc.name)+"</div>";
+}
+function phDetailsHTML(){
+  const loc=state.planetaryLocation,now=planetaryNow(loc),pd=now.day;
+  const next4=[];for(let i=1;i<=4;i++)next4.push(pd.hours[(now.idx+i)%24]);
+  const presetOpts=PH_PRESETS.map(p=>'<option value="'+p[0]+'"'+(!loc.custom&&loc.name===p[0]?" selected":"")+">"+p[0]+"</option>").join("");
+  return '<div class="ph-sec">日主：'+pd.ruler+" · 日出 "+fmtTimeTZ(pd.sunrise,loc.tz)+" · 日落 "+fmtTimeTZ(pd.sunset,loc.tz)+"</div>"
+    +'<div class="ph-sec"><strong>接下來四個時辰</strong>'+next4.map(h=>phRow(h,loc,false)).join("")+"</div>"
+    +'<div class="ph-sec"><strong>全日行星時表</strong>'+pd.hours.map((h,i)=>phRow(h,loc,i===now.idx)).join("")+"</div>"
+    +'<div class="ph-sec"><strong>地點設定</strong>'
+    +'<label>預設城市</label><select id="phPreset">'+presetOpts+"</select>"
+    +'<label>自訂緯度</label><input type="number" step="any" id="phLat" value="'+loc.lat+'">'
+    +'<label>自訂經度</label><input type="number" step="any" id="phLon" value="'+loc.lon+'">'
+    +'<label>自訂時區（IANA，例如 Asia/Taipei）</label><input type="text" id="phTz" value="'+esc(loc.tz)+'">'
+    +'<div class="actions"><button type="button" class="btn primary" id="phCustomSave">使用自訂地點</button></div>'
+    +'<div class="muted small">目前地點：'+esc(loc.name)+"（"+loc.lat+", "+loc.lon+"，"+esc(loc.tz)+"）</div></div>";
+}
+function planetaryHTML(){
+  return '<div class="card ph-card"><div id="phSummary">'+phSummaryHTML()+"</div>"
+    +'<details class="ph-details"><summary>接下來時辰、全日表與地點設定</summary>'
+    +'<div id="phDetailsBody">'+phDetailsHTML()+"</div></details></div>";
+}
+function bindPlanetary(){
+  const sel=document.getElementById("phPreset");
+  if(sel)sel.addEventListener("change",()=>{
+    const p=PH_PRESETS.find(x=>x[0]===sel.value);if(!p)return;
+    state.planetaryLocation={name:p[0],lat:p[1],lon:p[2],tz:p[3],custom:false};
+    save();render();toast("行星時地點已改為"+p[0]+"。");
+  });
+  const btn=document.getElementById("phCustomSave");
+  if(btn)btn.addEventListener("click",()=>{
+    const lat=parseFloat(document.getElementById("phLat").value);
+    const lon=parseFloat(document.getElementById("phLon").value);
+    const tz=document.getElementById("phTz").value.trim();
+    try{new Intl.DateTimeFormat("en",{timeZone:tz});}catch(e){toast("時區格式不正確，請用 Asia/Taipei 這類名稱。");return;}
+    if(!(lat>=-90&&lat<=90&&lon>=-180&&lon<=180)){toast("經緯度超出範圍。");return;}
+    state.planetaryLocation={name:"自訂地點",lat,lon,tz,custom:true};
+    save();render();toast("已使用自訂地點計算行星時。");
+  });
+}
+const DICE_PLANETS=[["太陽","光明與坦蕩，先把心意說清楚"],["月亮","感受與直覺，留意夢境與日常小事"],["水星","訊息與尋找，失物或音訊可能在溝通中出現"],["金星","愛與和好，用溫柔和獻花拉近距離"],["火星","勇氣與行動，該決斷時不要拖延"],["木星","貴人與擴展，慷慨施捨會帶來回報"],["土星","耐心與責任，先把該承擔的做好"],["天王星","突如其來的轉機，換個方法試試"],["海王星","祈禱與交託，分辨真心與幻想"],["冥王星","放下與重生，舊的結束是新的開始"],["北交點","往前走的方向，順著成長的路"],["南交點","放下舊習，別被過去絆住"]];
+const DICE_SIGNS=[["牡羊座","直接果斷"],["金牛座","踏實耐心"],["雙子座","多方打聽、保持彈性"],["巨蟹座","照顧家人與內心"],["獅子座","大方表達心意"],["處女座","仔細整理細節"],["天秤座","求和諧與公平"],["天蠍座","深入面對真相"],["射手座","抱持信心往遠處看"],["摩羯座","一步一步累積"],["水瓶座","用不同角度想"],["雙魚座","以慈悲與祈禱交託"]];
+const DICE_HOUSES=["自我與形象","金錢與擁有","溝通與手足","家庭與根源","愛情與子女","工作與健康","伴侶與合作","共有資源與轉化","遠行與信念","事業與名望","朋友與願望","隱退與潛意識"];
+function diceReading(planet,sign,house){
+  const p=DICE_PLANETS.find(x=>x[0]===planet),s=DICE_SIGNS.find(x=>x[0]===sign);
+  return "聖安東尼指引你：以「"+p[1]+"」面對這件事，用"+s[1]+"的方式行動；"
+    +"焦點落在第"+house+"宮（"+DICE_HOUSES[house-1]+"），先從這個領域著手。"
+    +"點燭獻上意向，事成後記得還願施捨。";
+}
+function diceHTML(){
+  const last=state.diceRolls[0];
+  const lastHTML=last?'<div class="dice-result"><div class="dice-faces">'
+    +'<span class="die">'+esc(last.planet)+'</span><span class="die">'+esc(last.sign)+'</span><span class="die">第'+last.house+"宮</span></div>"
+    +(last.question?'<div class="muted small">請願／問題：'+esc(last.question)+"</div>":"")
+    +'<p class="dice-reading serif">'+esc(last.reading)+"</p>"
+    +'<div class="muted small">'+fmtDate(last.createdAt)+" 擲出</div></div>"
+    :'<div class="empty">尚未擲骰。寫下請願或問題，請聖安東尼給你指引。</div>';
+  const hist=state.diceRolls.map(r=>'<div class="item"><strong>'+esc(r.planet)+" · "+esc(r.sign)+" · 第"+r.house+"宮</strong>"
+    +(r.question?'<div class="muted small">請願／問題：'+esc(r.question)+"</div>":"")
+    +'<div class="small">'+esc(r.reading)+"</div>"
+    +'<div class="muted small">'+fmtDate(r.createdAt)+"</div>"
+    +'<div class="actions">'
+    +(confirmKey==="del-dice-"+r.id
+      ?'<button type="button" class="btn small danger" data-dice-del-confirm="'+r.id+'">確定刪除？</button><button type="button" class="btn small" data-cancel="1">取消</button>'
+      :'<button type="button" class="btn small danger" data-dice-del="'+r.id+'">刪除</button>')
+    +"</div></div>").join("");
+  return '<div class="card dice-card"><h2>指引骰</h2>'
+    +'<div class="muted small">請求聖安東尼指引的三顆占星骰：行星 × 星座 × 宮位。</div>'
+    +'<label>請願／問題（可留空）</label><input type="text" id="diceQuestion" placeholder="例如：遺失的鑰匙會在哪裡找到？" value="'+esc(diceQuestion)+'">'
+    +'<div style="height:10px"></div><button type="button" class="btn primary wide" id="diceRollBtn">請聖安東尼指引</button>'
+    +lastHTML
+    +(state.diceRolls.length?'<details class="ph-details"><summary>擲骰歷史（'+state.diceRolls.length+" 筆）</summary>"+hist+"</details>":"")
+    +"</div>";
+}
+function bindDice(){
+  const q=document.getElementById("diceQuestion");
+  if(q)q.addEventListener("input",()=>{diceQuestion=q.value;});
+  const btn=document.getElementById("diceRollBtn");
+  if(btn)btn.addEventListener("click",()=>{
+    const question=(document.getElementById("diceQuestion").value||"").trim();
+    const planet=DICE_PLANETS[Math.floor(Math.random()*DICE_PLANETS.length)][0];
+    const sign=DICE_SIGNS[Math.floor(Math.random()*DICE_SIGNS.length)][0];
+    const house=1+Math.floor(Math.random()*12);
+    state.diceRolls.unshift({id:uid(),createdAt:new Date().toISOString(),question,planet,sign,house,reading:diceReading(planet,sign,house)});
+    diceQuestion="";save();render();toast("聖安東尼的指引到了。");
+  });
+  document.querySelectorAll("[data-dice-del]").forEach(b=>b.addEventListener("click",()=>{confirmKey="del-dice-"+b.dataset.diceDel;render();}));
+  document.querySelectorAll("[data-dice-del-confirm]").forEach(b=>b.addEventListener("click",()=>{
+    state.diceRolls=state.diceRolls.filter(r=>r.id!==b.dataset.diceDelConfirm);
+    confirmKey=null;save();render();toast("擲骰紀錄已刪除。");
+  }));
+}
+let phTimerKey="";
+setInterval(()=>{
+  if(tab!=="altar")return;
+  const sum=document.getElementById("phSummary");if(!sum)return;
+  const loc=state.planetaryLocation,now=planetaryNow(loc);
+  const key=now.current.planet+now.current.start;
+  if(key!==phTimerKey){ /* 時辰切換才更新，不打斷輸入與展開狀態 */
+    phTimerKey=key;
+    sum.innerHTML=phSummaryHTML();
+    const body=document.getElementById("phDetailsBody");
+    if(body){body.innerHTML=phDetailsHTML();bindPlanetary();}
+  }
+},30000);
+
 function renderAltar(){
   const a=state.altar,rem=reminderInfo();
   const statueSrc=a.facingWall?(a.babyTaken?IMAGES.backNoChild:IMAGES.back):(a.babyTaken?IMAGES.noChild:IMAGES.front);
@@ -283,7 +507,7 @@ function renderAltar(){
   const offerBig=enlargedOffer&&a[enlargedOffer]?'<button type="button" class="offer-big show" data-offer-big aria-label="收起放大的供品"><img src="'+IMAGES[enlargedOffer]+'" alt="放大的供品"></button>':"";
   let bubbles="";for(let i=0;i<9;i++){const s=6+(i%4)*4;bubbles+='<span class="bubble" style="left:'+(24+i*6.5)+'%;bottom:'+(4+(i%3)*3)+'%;width:'+s+'px;height:'+s+'px;animation-delay:'+(i*0.32)+'s"></span>';}
   const activeThreats=THREAT_SWITCHES.filter(([k])=>a[k]);
-  return '<section class="page active" aria-label="祭壇">'+
+  return '<section class="page active" aria-label="祭壇">'+planetaryHTML()+
   '<div class="stage'+(a.inverted?" inverted":"")+(a.bound?" bound":"")+(a.babyTaken?" baby-taken":"")+'">'+
     '<div class="statue-wrap"><img class="statue" src="'+statueSrc+'" alt="聖安東尼像"></div>'+
     ropeSVG()+basinSVG()+bubbles+
@@ -294,7 +518,7 @@ function renderAltar(){
     offerRow+offerBig+
     (notes?'<div class="notes">'+notes+'</div>':"")+
   '</div>'+
-  (a.thirteenReminder&&rem.today?'<div class="reminder-card" role="status">'+esc(rem.todayText)+'</div>':"")+
+  diceHTML()+(a.thirteenReminder&&rem.today?'<div class="reminder-card" role="status">'+esc(rem.todayText)+'</div>':"")+
   (activeThreats.length?'<div class="card threat-card"><h2>威脅進行中</h2>'+activeThreats.map(([k,n])=>'<div class="switch-row"><div class="txt"><div class="name">'+n+'中</div><div class="desc">事成之後，記得解除並還願。</div></div><button type="button" class="btn small" data-release="'+k+'">解除</button></div>').join("")+'</div>':"")+
   '<div class="two-col"><div class="group"><h3>獻禮</h3>'+
     OFFER_SWITCHES.map(([k,n,d])=>switchHTML(k,n,d,k==="candle"?(a.candleLeft&&a.candleRight):a[k])).join("")+
@@ -435,6 +659,7 @@ function setThreat(key,on){
   if(row)toast(on?row[3]:row[4]);
 }
 function bind(){
+  bindPlanetary();bindDice();
   document.querySelectorAll("[data-switch]").forEach(btn=>btn.addEventListener("click",()=>{
     const key=btn.dataset.switch,a=state.altar;
     if(key==="candle"){
