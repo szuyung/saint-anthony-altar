@@ -82,10 +82,9 @@ nav#tabs .count.gold{background:var(--gold)}
 .stage .offer-row{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);z-index:5;display:flex;gap:2.2cqw}
 .stage .offer-row button{position:relative;background:none;border:none;padding:0;border-radius:12px}
 .stage .offer-row img{height:20.8cqw;width:16.4cqw;object-fit:cover;border-radius:12px;border:2px solid rgba(240,198,109,.75);box-shadow:0 8px 20px rgba(0,0,0,.55);display:block}
-.stage .offer-label{position:absolute;left:50%;bottom:1.2cqw;transform:translateX(-50%);background:rgba(42,26,14,.85);color:#f5ead2;border-radius:999px;padding:0 2.4cqw;font-size:3.4cqw;line-height:1.7;pointer-events:none;white-space:nowrap}
-.stage .offer-big{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);height:50%;max-width:84%;object-fit:contain;border-radius:14px;z-index:7;display:none;box-shadow:0 14px 36px rgba(0,0,0,.65);cursor:pointer;background:none;border:none;padding:0}
+.stage .offer-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:50%;width:64%;max-width:84%;border-radius:14px;z-index:7;display:none;box-shadow:0 14px 36px rgba(0,0,0,.65);cursor:pointer;background:none;border:none;padding:0;overflow:hidden}
 .stage .offer-big.show{display:block}
-.stage .offer-big img{height:100%;max-width:100%;object-fit:contain;border-radius:14px;display:block}
+.stage .offer-big img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;border-radius:14px;display:block}
 /* 蠟燭 */
 .candle-btn{position:absolute;bottom:3%;z-index:6;background:none;border:none;padding:0;height:41.7cqw;width:16cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .candle-btn.left{left:1%}.candle-btn.right{right:1%}
@@ -546,8 +545,9 @@ function renderAltar(){
   const chips=THREAT_SWITCHES.filter(([k])=>a[k]).map(([,n])=>'<span class="chip">'+n+'中</span>').join("");
   const notes=state.petitions.filter(p=>p.status==="active").slice(0,4).map(p=>'<div class="note">'+esc(p.content)+'</div>').join("");
   const offerImgs=[["lily","百合"],["water","水"],["bread","麵包"]].filter(([k])=>a[k]);
-  const offerRow=(!enlargedOffer&&offerImgs.length)?'<div class="offer-row">'+offerImgs.map(([k,n])=>'<button type="button" data-offer="'+k+'" aria-label="放大'+n+'到聖像身前"><img src="'+IMAGES[k]+'" alt="'+n+'"><span class="offer-label">'+n+'</span></button>').join("")+'</div>':"";
-  const offerBig=enlargedOffer&&a[enlargedOffer]?'<button type="button" class="offer-big show" data-offer-big aria-label="收起放大的供品"><img src="'+IMAGES[enlargedOffer]+'" alt="放大的供品"></button>':"";
+  const offerRow=(!enlargedOffer&&offerImgs.length)?'<div class="offer-row">'+offerImgs.map(([k,n])=>'<button type="button" data-offer="'+k+'" aria-label="放大'+n+'到聖像身前"><img src="'+IMAGES[k]+'" alt="'+n+'"></button>').join("")+'</div>':"";
+  const offerFocal={lily:"50% 56%",water:"50% 64%",bread:"50% 68%"};
+  const offerBig=enlargedOffer&&a[enlargedOffer]?'<button type="button" class="offer-big show" data-offer-big aria-label="收起放大的供品"><img src="'+IMAGES[enlargedOffer]+'" alt="放大的供品" style="object-position:'+(offerFocal[enlargedOffer]||"50% 62%")+'"></button>':"";
   let bubbles="";for(let i=0;i<9;i++){const s=6+(i%4)*4;bubbles+='<span class="bubble" style="left:'+(24+i*6.5)+'%;bottom:'+(4+(i%3)*3)+'%;width:'+s+'px;height:'+s+'px;animation-delay:'+(i*0.32)+'s"></span>';}
   const activeThreats=THREAT_SWITCHES.filter(([k])=>a[k]);
   return '<section class="page active" aria-label="祭壇">'+planetaryHTML()+
