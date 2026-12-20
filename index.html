@@ -63,7 +63,7 @@ nav#tabs .count.gold{background:var(--gold)}
 #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:80;background:#2e1d10;color:#f7ead2;border:1px solid var(--gold);border-radius:999px;padding:9px 20px;opacity:0;pointer-events:none;transition:all .3s ease;max-width:92vw;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 /* 祭壇場景 */
-.stage{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:radial-gradient(600px 480px at 50% 28%,#5a3620,#201106);border:1px solid var(--line);box-shadow:var(--shadow)}
+.stage{container-type:inline-size;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:radial-gradient(600px 480px at 50% 28%,#5a3620,#201106);border:1px solid var(--line);box-shadow:var(--shadow)}
 .stage .statue-wrap{position:absolute;inset:0;transition:transform 1s cubic-bezier(.4,0,.2,1)}
 .stage.inverted .statue-wrap{transform:rotate(180deg)}
 .stage img.statue{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:opacity .55s ease}
@@ -79,32 +79,33 @@ nav#tabs .count.gold{background:var(--gold)}
 .stage .notes{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:3px;width:54%;pointer-events:none}
 .stage .note{background:linear-gradient(180deg,#fdf6df,#f3e3b8);color:#5a4322;border-radius:3px;padding:2px 12px;font-size:.78rem;box-shadow:0 3px 8px rgba(0,0,0,.45);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(-1deg)}
 .stage .note:nth-child(even){transform:rotate(1.2deg)}
-.stage .offer-row{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:5;display:flex;gap:8px}
-.stage .offer-row button{background:none;border:none;padding:0;border-radius:12px}
-.stage .offer-row img{height:66px;width:52px;object-fit:cover;border-radius:12px;border:2px solid rgba(240,198,109,.75);box-shadow:0 8px 20px rgba(0,0,0,.55);display:block}
-.stage .offer-big{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);height:46%;max-width:76%;object-fit:contain;border-radius:14px;z-index:7;display:none;box-shadow:0 14px 36px rgba(0,0,0,.65);cursor:pointer;background:none;border:none;padding:0}
+.stage .offer-row{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);z-index:5;display:flex;gap:2.2cqw}
+.stage .offer-row button{position:relative;background:none;border:none;padding:0;border-radius:12px}
+.stage .offer-row img{height:20.8cqw;width:16.4cqw;object-fit:cover;border-radius:12px;border:2px solid rgba(240,198,109,.75);box-shadow:0 8px 20px rgba(0,0,0,.55);display:block}
+.stage .offer-label{position:absolute;left:50%;bottom:1.2cqw;transform:translateX(-50%);background:rgba(42,26,14,.85);color:#f5ead2;border-radius:999px;padding:0 2.4cqw;font-size:3.4cqw;line-height:1.7;pointer-events:none;white-space:nowrap}
+.stage .offer-big{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);height:50%;max-width:84%;object-fit:contain;border-radius:14px;z-index:7;display:none;box-shadow:0 14px 36px rgba(0,0,0,.65);cursor:pointer;background:none;border:none;padding:0}
 .stage .offer-big.show{display:block}
 .stage .offer-big img{height:100%;max-width:100%;object-fit:contain;border-radius:14px;display:block}
 /* 蠟燭 */
-.candle-btn{position:absolute;bottom:4%;z-index:6;background:none;border:none;padding:6px;display:flex;flex-direction:column;align-items:center}
-.candle-btn.left{left:2%}.candle-btn.right{right:2%}
-.candle-btn .glow{position:absolute;top:-38px;left:50%;width:124px;height:124px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.55),rgba(255,160,60,.14) 55%,transparent 72%);opacity:0;pointer-events:none}
+.candle-btn{position:absolute;bottom:3%;z-index:6;background:none;border:none;padding:0;height:41.7cqw;width:16cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.candle-btn.left{left:1%}.candle-btn.right{right:1%}
+.candle-btn .glow{position:absolute;top:-6cqw;left:50%;width:30cqw;height:30cqw;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.55),rgba(255,160,60,.14) 55%,transparent 72%);opacity:0;pointer-events:none}
 .candle-btn.lit .glow{opacity:1;animation:breathe 2.6s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.14)}}
-.candle-btn .flame{position:relative;width:24px;height:48px;margin-bottom:3px;opacity:0;transform-origin:50% 100%}
+.candle-btn .flame{position:relative;width:5cqw;height:10cqw;margin-bottom:.7cqw;flex:none;opacity:0;transform-origin:50% 100%}
 .candle-btn.lit .flame{opacity:1;animation:sway .32s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-3deg) scaleY(1)}to{transform:rotate(3.5deg) scaleY(1.13)}}
 .candle-btn .flame::before,.candle-btn .flame::after{content:"";position:absolute;left:50%;transform:translateX(-50%);border-radius:50% 50% 50% 50%/64% 64% 36% 36%}
-.candle-btn .flame::before{bottom:0;width:24px;height:48px;background:radial-gradient(circle at 50% 78%,#fff3bd,#ffb84d 52%,rgba(255,110,30,.85) 78%,rgba(255,110,30,0))}
-.candle-btn .flame::after{bottom:4px;width:11px;height:27px;background:radial-gradient(circle at 50% 80%,#fffdf0,#ffe9a3 70%,rgba(255,220,140,0))}
-.candle-btn .spark{position:absolute;bottom:150px;width:4px;height:4px;border-radius:50%;background:#ffd98a;opacity:0;pointer-events:none}
+.candle-btn .flame::before{bottom:0;width:5cqw;height:10cqw;background:radial-gradient(circle at 50% 78%,#fff3bd,#ffb84d 52%,rgba(255,110,30,.85) 78%,rgba(255,110,30,0))}
+.candle-btn .flame::after{bottom:.9cqw;width:2.3cqw;height:5.6cqw;background:radial-gradient(circle at 50% 80%,#fffdf0,#ffe9a3 70%,rgba(255,220,140,0))}
+.candle-btn .spark{position:absolute;bottom:32cqw;width:1cqw;height:1cqw;border-radius:50%;background:#ffd98a;opacity:0;pointer-events:none}
 .candle-btn.lit .spark{animation:spark 1.7s linear infinite}
-@keyframes spark{0%{transform:translate(0,0);opacity:0}18%{opacity:1}100%{transform:translate(var(--dx),-74px);opacity:0}}
-.candle-btn .wax{width:36px;height:90px;border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#e8dcc2,#fffaf0 42%,#d9c8a4);box-shadow:inset 0 -12px 16px rgba(160,120,60,.35),0 8px 16px rgba(0,0,0,.5);position:relative}
-.candle-btn .wax::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:4px;height:10px;background:#4a3520;border-radius:2px}
+@keyframes spark{0%{transform:translate(0,0);opacity:0}18%{opacity:1}100%{transform:translate(var(--dx),-17cqw);opacity:0}}
+.candle-btn .wax{width:9cqw;height:20.5cqw;flex:none;border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#e8dcc2,#fffaf0 42%,#d9c8a4);box-shadow:inset 0 -12px 16px rgba(160,120,60,.35),0 8px 16px rgba(0,0,0,.5);position:relative}
+.candle-btn .wax::before{content:"";position:absolute;top:-.9cqw;left:50%;transform:translateX(-50%);width:1cqw;height:2.3cqw;background:#4a3520;border-radius:2px}
 .candle-btn:not(.lit) .wax{filter:grayscale(.75) brightness(.62)}
-.candle-btn .candle-label{margin-top:4px;font-size:.74rem;letter-spacing:.14em;color:#ecd9b4;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}
-.candle-btn .holder{width:62px;height:13px;border-radius:50%;background:radial-gradient(ellipse at center,#c9a24d,#7c5a1e);margin-top:2px;box-shadow:0 5px 10px rgba(0,0,0,.55)}
+.candle-btn .candle-label{margin-top:.9cqw;font-size:3.4cqw;line-height:1.5;flex:none;letter-spacing:.14em;color:#ecd9b4;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}
+.candle-btn .holder{width:14.5cqw;height:3cqw;flex:none;border-radius:50%;background:radial-gradient(ellipse at center,#c9a24d,#7c5a1e);margin-top:.5cqw;box-shadow:0 5px 10px rgba(0,0,0,.55)}
 /* 綁縛麻繩 */
 .stage .rope{position:absolute;left:50%;top:15%;width:min(52%,330px);height:56%;transform:translateX(-50%);z-index:5;display:none;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
 .stage.bound .rope{display:block}
@@ -252,47 +253,52 @@ function switchHTML(key,name,desc,checked,big){
   '<button type="button" class="switch'+(big?" big":"")+'" role="switch" aria-checked="'+(!!checked)+'" aria-label="'+esc(name)+'" data-switch="'+key+'"></button></div>';
 }
 function ropeSVG(){
-  // 粗麻繩：少數粗繩交叉纏繞，每條繩三層（深描邊/本體/中央高光）＋扭股虛紋
+  // 天然麻繩綁縛（參考圖）：多道橫向纏繞帶（每道 4 條平行細繩）＋中央縱繩＋少量斜連，繩徑中等偏細
   const paths=[];
-  // 斜向交叉繩（每方向 3 條，格距加大）
-  for(let i=-1;i<=1;i++){
-    paths.push("M"+(50+i*30-38)+" 0 L"+(50+i*30+38)+" 100");
-    paths.push("M"+(50+i*30+38)+" 0 L"+(50+i*30-38)+" 100");
-  }
-  // 橫向纏繞繩（微弧，像繞身綁住）
-  [20,47,74].forEach(y=>paths.push("M6 "+y+" Q50 "+(y+8)+" 94 "+y));
-  // 中央與兩側縱繩
-  paths.push("M50 0 L50 100");
-  paths.push("M15 2 Q9 50 15 98");
-  paths.push("M85 2 Q91 50 85 98");
+  // 三道纏繞帶：胸 / 腰 / 胯，貼合軀幹微弧
+  const bands=[{y:16,x1:7,x2:93},{y:41,x1:12,x2:88},{y:66,x1:9,x2:91}];
+  bands.forEach(b=>{
+    for(let i=0;i<4;i++){
+      const y=b.y+i*3.4;
+      paths.push("M"+b.x1+" "+y+" Q50 "+(y+5.5)+" "+b.x2+" "+y);
+    }
+  });
+  // 中央縱繩連接各道（雙股）
+  paths.push("M48.6 6 Q47.6 45 48.6 84");
+  paths.push("M51.4 6 Q52.4 45 51.4 84");
+  // 兩側縱繩
+  paths.push("M18 14 Q14 45 18 76");
+  paths.push("M82 14 Q86 45 82 76");
+  // 少量斜向連接繩（帶與帶之間）
+  paths.push("M30 27 Q38 34 47 40");
+  paths.push("M70 27 Q62 34 53 40");
+  paths.push("M30 52 Q38 59 47 65");
+  paths.push("M70 52 Q62 59 53 65");
   const layer=(d,w,c,extra)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(extra||"")+'/>';
   let ropes="";
   paths.forEach(d=>{
-    ropes+=layer(d,8.6,"#3a2410");                                   // 接觸陰影/深描邊
-    ropes+=layer(d,6.6,"#a97c42");                                   // 繩本體
-    ropes+=layer(d,6.6,"#6e4f24",' stroke-dasharray="1.7 4.4" opacity=".55"'); // 扭股溝紋
-    ropes+=layer(d,2.3,"#e3c184",' opacity=".6"');                   // 圓柱中央高光
+    ropes+=layer(d,4.3,"#6b4a26");                                    // 深色描邊
+    ropes+=layer(d,3.3,"#b98d55");                                    // 天然麻繩本體
+    ropes+=layer(d,3.3,"#8a6535",' stroke-dasharray="1.3 3.2" opacity=".5"'); // 扭股溝紋
+    ropes+=layer(d,1.1,"#e6c98f",' opacity=".55"');                   // 細高光
   });
-  // 繩結（立體漸層＋溝紋）
-  const knot=(cx,cy,r)=>'<g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#knotGrad)" stroke="#3a2410" stroke-width="1.6"/>'
-    +'<path d="M'+(cx-r*.8)+' '+(cy-r*.45)+' Q'+cx+' '+(cy-r*1.05)+' '+(cx+r*.8)+' '+(cy-r*.45)
-    +' M'+(cx-r*.8)+' '+(cy+r*.45)+' Q'+cx+' '+(cy+r*1.05)+' '+(cx+r*.8)+' '+(cy+r*.45)
-    +' M'+(cx-r*.4)+' '+(cy-r*.85)+' Q'+(cx-r*.85)+' '+cy+' '+(cx-r*.4)+' '+(cy+r*.85)
-    +' M'+(cx+r*.4)+' '+(cy-r*.85)+' Q'+(cx+r*.85)+' '+cy+' '+(cx+r*.4)+' '+(cy+r*.85)
-    +'" fill="none" stroke="#5f4420" stroke-width="1.5"/></g>';
-  // 底部繩尾＋散鬚
-  const tails=["M46 56 Q40 70 42 86","M54 56 Q60 70 58 86"].map(d=>
-    layer(d,7.4,"#3a2410")+layer(d,5.6,"#a97c42")
-    +layer(d,5.6,"#6e4f24",' stroke-dasharray="1.6 4" opacity=".55"')
-    +layer(d,1.9,"#e3c184",' opacity=".6"')).join("");
+  // 小繩結
+  const knot=(cx,cy,r)=>'<g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#knotGrad)" stroke="#6b4a26" stroke-width="1.1"/>'
+    +'<path d="M'+(cx-r*.8)+' '+(cy-r*.4)+' Q'+cx+' '+(cy-r)+' '+(cx+r*.8)+' '+(cy-r*.4)
+    +' M'+(cx-r*.8)+' '+(cy+r*.4)+' Q'+cx+' '+(cy+r)+' '+(cx+r*.8)+' '+(cy+r*.4)
+    +'" fill="none" stroke="#7d5a2e" stroke-width="1"/></g>';
+  // 胯下繩尾＋散鬚
+  const tails=["M47 84 Q42 92 43 98","M53 84 Q58 92 57 98"].map(d=>
+    layer(d,4,"#6b4a26")+layer(d,3,"#b98d55")
+    +layer(d,3,"#8a6535",' stroke-dasharray="1.2 3" opacity=".5"')).join("");
   let fray="";
-  [[42,86],[58,86]].forEach(([x,y])=>{for(let i=-2;i<=2;i++)
-    fray+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+i*2.2)+'" y2="'+(y+6.5)+'" stroke="#c9a35e" stroke-width="1.1" stroke-linecap="round"/>';});
-  return '<svg class="rope" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>'
-  +'<clipPath id="ropeClip"><ellipse cx="50" cy="50" rx="43" ry="50"/></clipPath>'
-  +'<radialGradient id="knotGrad" cx="38%" cy="32%" r="80%"><stop offset="0%" stop-color="#dcbc7f"/><stop offset="55%" stop-color="#a97c42"/><stop offset="100%" stop-color="#54381a"/></radialGradient></defs>'
+  [[43,98],[57,98]].forEach(([x,y])=>{for(let i=-2;i<=2;i++)
+    fray+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+i*1.8)+'" y2="'+(y+4.5)+'" stroke="#c9a35e" stroke-width=".9" stroke-linecap="round"/>';});
+  return '<svg class="rope" viewBox="0 0 100 104" preserveAspectRatio="none" aria-hidden="true"><defs>'
+  +'<clipPath id="ropeClip"><ellipse cx="50" cy="52" rx="46" ry="52"/></clipPath>'
+  +'<radialGradient id="knotGrad" cx="38%" cy="32%" r="80%"><stop offset="0%" stop-color="#e6c98f"/><stop offset="55%" stop-color="#b98d55"/><stop offset="100%" stop-color="#7d5a2e"/></radialGradient></defs>'
   +'<g clip-path="url(#ropeClip)">'+ropes+tails+fray+'</g>'
-  +knot(50,47,8.6)+knot(23,33,5.6)+knot(77,33,5.6)+knot(23,61,5.6)+knot(77,61,5.6)
+  +knot(50,21,3.6)+knot(50,46,3.6)+knot(50,71,3.6)+knot(18,46,2.8)+knot(82,46,2.8)+knot(50,84,3.2)
   +'</svg>';
 }
 function basinSVG(){
@@ -304,7 +310,7 @@ function basinSVG(){
   '<ellipse cx="64" cy="13" rx="20" ry="3.4" fill="#eaf7fd" opacity=".75"/><ellipse cx="136" cy="16" rx="26" ry="3.8" fill="#eaf7fd" opacity=".55"/></svg>';
 }
 function candleHTML(side,lit){
-  let sparks="";for(let i=0;i<7;i++){sparks+='<span class="spark" style="left:'+(26+i*3)+'px;--dx:'+((i-3)*10)+'px;animation-delay:'+(i*0.24)+'s"></span>';}
+  let sparks="";for(let i=0;i<7;i++){sparks+='<span class="spark" style="left:'+(5.5+i*0.8)+'cqw;--dx:'+((i-3)*2.4)+'cqw;animation-delay:'+(i*0.24)+'s"></span>';}
   return '<button type="button" class="candle-btn '+side+(lit?" lit":"")+'" data-candle="'+side+'" aria-pressed="'+(!!lit)+'" aria-label="'+(side==="left"?"左邊蠟燭":"右邊蠟燭")+(lit?"，已點燃，點按熄滅":"，已熄滅，點按點燃")+'">'+
   '<span class="glow"></span><span class="flame"></span>'+sparks+'<span class="wax"></span><span class="holder"></span><span class="candle-label">'+(lit?"燃燒中":"點燭")+'</span></button>';
 }
@@ -540,7 +546,7 @@ function renderAltar(){
   const chips=THREAT_SWITCHES.filter(([k])=>a[k]).map(([,n])=>'<span class="chip">'+n+'中</span>').join("");
   const notes=state.petitions.filter(p=>p.status==="active").slice(0,4).map(p=>'<div class="note">'+esc(p.content)+'</div>').join("");
   const offerImgs=[["lily","百合"],["water","水"],["bread","麵包"]].filter(([k])=>a[k]);
-  const offerRow=(!enlargedOffer&&offerImgs.length)?'<div class="offer-row">'+offerImgs.map(([k,n])=>'<button type="button" data-offer="'+k+'" aria-label="放大'+n+'到聖像身前"><img src="'+IMAGES[k]+'" alt="'+n+'"></button>').join("")+'</div>':"";
+  const offerRow=(!enlargedOffer&&offerImgs.length)?'<div class="offer-row">'+offerImgs.map(([k,n])=>'<button type="button" data-offer="'+k+'" aria-label="放大'+n+'到聖像身前"><img src="'+IMAGES[k]+'" alt="'+n+'"><span class="offer-label">'+n+'</span></button>').join("")+'</div>':"";
   const offerBig=enlargedOffer&&a[enlargedOffer]?'<button type="button" class="offer-big show" data-offer-big aria-label="收起放大的供品"><img src="'+IMAGES[enlargedOffer]+'" alt="放大的供品"></button>':"";
   let bubbles="";for(let i=0;i<9;i++){const s=6+(i%4)*4;bubbles+='<span class="bubble" style="left:'+(24+i*6.5)+'%;bottom:'+(4+(i%3)*3)+'%;width:'+s+'px;height:'+s+'px;animation-delay:'+(i*0.32)+'s"></span>';}
   const activeThreats=THREAT_SWITCHES.filter(([k])=>a[k]);
