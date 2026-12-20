@@ -4,7 +4,7 @@
 
 ## 直接使用
 
-- **線上版**：開啟 GitHub Pages 網址即可使用（見 repo 右側 About 的連結）。
+- **線上版**：<https://szuyung.github.io/saint-anthony-altar/> 開啟即可使用。
 - **離線版**：下載 `index.html`，用瀏覽器開啟就能用，不需要安裝任何東西，也不需要網路。
 
 ## 功能
@@ -26,7 +26,7 @@
 
 - 單一 `index.html`（約 400 KB），圖片以 WebP 內嵌，無外部相依套件。
 - 純 HTML / CSS / JavaScript，手機與桌機皆可使用。
-- GitHub Pages 透過 `.github/workflows/pages.yml` 自動部署。
+- GitHub Pages 從 `main` 分支根目錄直接部署。
 
 ## 授權
 
