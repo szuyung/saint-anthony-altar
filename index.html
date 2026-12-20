@@ -76,37 +76,40 @@ nav#tabs .count.gold{background:var(--gold)}
 .stage.baby-taken img.child{display:block}
 .stage .child-label{position:absolute;left:2%;bottom:40%;z-index:6;background:rgba(60,32,12,.82);border:1px solid var(--gold2);color:#ffe9bb;border-radius:999px;padding:1px 10px;font-size:.75rem;display:none}
 .stage.baby-taken .child-label{display:block}
-.stage .notes{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:3px;width:62%;pointer-events:none}
+.stage .notes{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:3px;width:54%;pointer-events:none}
 .stage .note{background:linear-gradient(180deg,#fdf6df,#f3e3b8);color:#5a4322;border-radius:3px;padding:2px 12px;font-size:.78rem;box-shadow:0 3px 8px rgba(0,0,0,.45);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(-1deg)}
 .stage .note:nth-child(even){transform:rotate(1.2deg)}
-.stage .offer-row{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);z-index:5;display:flex;gap:10px}
+.stage .offer-row{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:5;display:flex;gap:8px}
 .stage .offer-row button{background:none;border:none;padding:0;border-radius:12px}
-.stage .offer-row img{height:74px;width:58px;object-fit:cover;border-radius:12px;border:2px solid rgba(240,198,109,.75);box-shadow:0 8px 20px rgba(0,0,0,.55);display:block}
+.stage .offer-row img{height:66px;width:52px;object-fit:cover;border-radius:12px;border:2px solid rgba(240,198,109,.75);box-shadow:0 8px 20px rgba(0,0,0,.55);display:block}
 .stage .offer-big{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);height:46%;max-width:76%;object-fit:contain;border-radius:14px;z-index:7;display:none;box-shadow:0 14px 36px rgba(0,0,0,.65);cursor:pointer;background:none;border:none;padding:0}
 .stage .offer-big.show{display:block}
 .stage .offer-big img{height:100%;max-width:100%;object-fit:contain;border-radius:14px;display:block}
 /* 蠟燭 */
-.candle-btn{position:absolute;bottom:5%;z-index:6;background:none;border:none;padding:6px;display:flex;flex-direction:column;align-items:center}
-.candle-btn.left{left:3%}.candle-btn.right{right:3%}
-.candle-btn .glow{position:absolute;top:-26px;left:50%;width:88px;height:88px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.55),rgba(255,160,60,.14) 55%,transparent 72%);opacity:0;pointer-events:none}
+.candle-btn{position:absolute;bottom:4%;z-index:6;background:none;border:none;padding:6px;display:flex;flex-direction:column;align-items:center}
+.candle-btn.left{left:2%}.candle-btn.right{right:2%}
+.candle-btn .glow{position:absolute;top:-38px;left:50%;width:124px;height:124px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.55),rgba(255,160,60,.14) 55%,transparent 72%);opacity:0;pointer-events:none}
 .candle-btn.lit .glow{opacity:1;animation:breathe 2.6s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.14)}}
-.candle-btn .flame{position:relative;width:17px;height:34px;margin-bottom:2px;opacity:0;transform-origin:50% 100%}
+.candle-btn .flame{position:relative;width:24px;height:48px;margin-bottom:3px;opacity:0;transform-origin:50% 100%}
 .candle-btn.lit .flame{opacity:1;animation:sway .32s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-3deg) scaleY(1)}to{transform:rotate(3.5deg) scaleY(1.13)}}
 .candle-btn .flame::before,.candle-btn .flame::after{content:"";position:absolute;left:50%;transform:translateX(-50%);border-radius:50% 50% 50% 50%/64% 64% 36% 36%}
-.candle-btn .flame::before{bottom:0;width:17px;height:34px;background:radial-gradient(circle at 50% 78%,#fff3bd,#ffb84d 52%,rgba(255,110,30,.85) 78%,rgba(255,110,30,0))}
-.candle-btn .flame::after{bottom:3px;width:8px;height:19px;background:radial-gradient(circle at 50% 80%,#fffdf0,#ffe9a3 70%,rgba(255,220,140,0))}
-.candle-btn .spark{position:absolute;bottom:30px;width:3px;height:3px;border-radius:50%;background:#ffd98a;opacity:0;pointer-events:none}
+.candle-btn .flame::before{bottom:0;width:24px;height:48px;background:radial-gradient(circle at 50% 78%,#fff3bd,#ffb84d 52%,rgba(255,110,30,.85) 78%,rgba(255,110,30,0))}
+.candle-btn .flame::after{bottom:4px;width:11px;height:27px;background:radial-gradient(circle at 50% 80%,#fffdf0,#ffe9a3 70%,rgba(255,220,140,0))}
+.candle-btn .spark{position:absolute;bottom:150px;width:4px;height:4px;border-radius:50%;background:#ffd98a;opacity:0;pointer-events:none}
 .candle-btn.lit .spark{animation:spark 1.7s linear infinite}
-@keyframes spark{0%{transform:translate(0,0);opacity:0}18%{opacity:1}100%{transform:translate(var(--dx),-52px);opacity:0}}
-.candle-btn .wax{width:26px;height:64px;border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#e8dcc2,#fffaf0 42%,#d9c8a4);box-shadow:inset 0 -12px 16px rgba(160,120,60,.35),0 8px 16px rgba(0,0,0,.5);position:relative}
-.candle-btn .wax::before{content:"";position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:3px;height:7px;background:#4a3520;border-radius:2px}
+@keyframes spark{0%{transform:translate(0,0);opacity:0}18%{opacity:1}100%{transform:translate(var(--dx),-74px);opacity:0}}
+.candle-btn .wax{width:36px;height:90px;border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#e8dcc2,#fffaf0 42%,#d9c8a4);box-shadow:inset 0 -12px 16px rgba(160,120,60,.35),0 8px 16px rgba(0,0,0,.5);position:relative}
+.candle-btn .wax::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:4px;height:10px;background:#4a3520;border-radius:2px}
 .candle-btn:not(.lit) .wax{filter:grayscale(.75) brightness(.62)}
-.candle-btn .holder{width:44px;height:9px;border-radius:50%;background:radial-gradient(ellipse at center,#c9a24d,#7c5a1e);margin-top:2px;box-shadow:0 5px 10px rgba(0,0,0,.55)}
+.candle-btn .candle-label{margin-top:4px;font-size:.74rem;letter-spacing:.14em;color:#ecd9b4;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}
+.candle-btn .holder{width:62px;height:13px;border-radius:50%;background:radial-gradient(ellipse at center,#c9a24d,#7c5a1e);margin-top:2px;box-shadow:0 5px 10px rgba(0,0,0,.55)}
 /* 綁縛麻繩 */
 .stage .rope{position:absolute;left:50%;top:15%;width:min(52%,330px);height:56%;transform:translateX(-50%);z-index:5;display:none;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
 .stage.bound .rope{display:block}
+.stage .rope{transition:transform 1s cubic-bezier(.4,0,.2,1)}
+.stage.inverted .rope{transform:translateX(-50%) rotate(180deg)}
 /* 水盆 */
 .stage .basin{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:86%;z-index:5;display:none;pointer-events:none}
 .stage.inverted .basin{display:block}
@@ -118,15 +121,16 @@ nav#tabs .count.gold{background:var(--gold)}
   .stage .statue-wrap{transition:none}
   section.page.active{animation:none}
 }
-/* 獻禮/威脅/尋求指引手風琴 */
-.accordion{display:flex;flex-direction:column;gap:12px;margin-top:14px}
-.acc-btn{width:100%;min-height:56px;display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow);color:var(--text);cursor:pointer}
-.acc-btn .acc-txt{flex:1;min-width:0}
-.acc-title{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.15rem;font-weight:700;color:var(--accent);letter-spacing:.2em}
-.acc-sub{color:var(--muted);font-size:.85rem;margin-top:2px;line-height:1.4}
-.acc-arrow{flex:none;color:var(--accent);font-size:1rem;transition:transform .25s}
-.acc-btn[aria-expanded="true"] .acc-arrow{transform:rotate(180deg)}
-.acc-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px 14px;box-shadow:var(--shadow);margin-top:8px}
+/* 獻禮/威脅/尋求指引並排分頁 */
+.seg-wrap{margin-top:14px}
+.seg-tabs{display:flex;gap:8px}
+.seg-btn{flex:1;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:9px 4px;box-shadow:var(--shadow);color:var(--text);cursor:pointer;opacity:.72}
+.seg-btn .seg-title{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.08rem;font-weight:700;color:var(--accent);letter-spacing:.14em;white-space:nowrap}
+.seg-btn .seg-sub{color:var(--muted);font-size:.74rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.seg-btn[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);opacity:1}
+.seg-btn[aria-selected="true"] .seg-title{color:#fff8e8}
+.seg-btn[aria-selected="true"] .seg-sub{color:rgba(255,248,232,.88)}
+.seg-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px 14px;box-shadow:var(--shadow);margin-top:10px}
 .dice-inner{padding-top:8px}
 .switch-row{display:flex;align-items:flex-start;gap:9px;padding:9px 2px;border-top:1px dashed var(--line)}
 .switch-row:first-of-type{border-top:none}
@@ -211,7 +215,7 @@ const THREAT_SWITCHES=[
 ["babyTaken","拿走聖嬰","拿走聖嬰在一旁面壁，事成歸還","聖嬰已被拿走面壁。事成之後，記得歸還聖嬰。","聖嬰已歸還，謝謝聖安東尼。"]];
 const TABS=[["altar","祭壇","🕯️"],["petition","請願與還願","✉️"],["novena","九日敬禮","📿"]];
 
-let tab="altar", diceQuestion="", enlargedOffer=null, openPanel=null, petitionCategory="lost", thanksKind="flowers", focusDay=null, confirmKey=null, toastTimer=null, thanksFormOpen=false;
+let tab="altar", diceQuestion="", enlargedOffer=null, openPanel="offer", petitionCategory="lost", thanksKind="flowers", focusDay=null, confirmKey=null, toastTimer=null, thanksFormOpen=false;
 let state=load();
 function defaultState(){return{altar:{water:false,candleLeft:false,candleRight:false,lily:false,bread:false,facingWall:false,bound:false,inverted:false,babyTaken:false,thirteenReminder:true},petitions:[],novenas:[],thanksgivings:[],planetaryLocation:{name:"臺北",lat:25.033,lon:121.565,tz:"Asia/Taipei",custom:false},diceRolls:[]};}
 function migrate(p){
@@ -248,26 +252,48 @@ function switchHTML(key,name,desc,checked,big){
   '<button type="button" class="switch'+(big?" big":"")+'" role="switch" aria-checked="'+(!!checked)+'" aria-label="'+esc(name)+'" data-switch="'+key+'"></button></div>';
 }
 function ropeSVG(){
-  let lines="";
-  for(let i=-6;i<=6;i++){
-    lines+='<line x1="'+(50+i*13-42)+'" y1="2" x2="'+(50+i*13+42)+'" y2="98" stroke="#a97c42" stroke-width="3.4" stroke-linecap="round"/>';
-    lines+='<line x1="'+(50+i*13+42)+'" y1="2" x2="'+(50+i*13-42)+'" y2="98" stroke="#bd9050" stroke-width="3.4" stroke-linecap="round"/>';
+  // 粗麻繩：少數粗繩交叉纏繞，每條繩三層（深描邊/本體/中央高光）＋扭股虛紋
+  const paths=[];
+  // 斜向交叉繩（每方向 3 條，格距加大）
+  for(let i=-1;i<=1;i++){
+    paths.push("M"+(50+i*30-38)+" 0 L"+(50+i*30+38)+" 100");
+    paths.push("M"+(50+i*30+38)+" 0 L"+(50+i*30-38)+" 100");
   }
-  let twist="";
-  for(let i=-6;i<=6;i++){
-    twist+='<line x1="'+(50+i*13-42)+'" y1="2" x2="'+(50+i*13+42)+'" y2="98" stroke="#6e4f24" stroke-width="3.4" stroke-dasharray="2.2 3.4" stroke-linecap="round" opacity=".65"/>';
-    twist+='<line x1="'+(50+i*13+42)+'" y1="2" x2="'+(50+i*13-42)+'" y2="98" stroke="#7d5a2a" stroke-width="3.4" stroke-dasharray="2.2 3.4" stroke-linecap="round" opacity=".65"/>';
-  }
-  let fibers="";
-  for(let i=0;i<46;i++){const x=14+((i*37)%72),y=8+((i*53)%84);fibers+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+((i%5)-2))+'" y2="'+(y+3.4)+'" stroke="#d9b878" stroke-width=".55" opacity=".8"/>';}
-  return '<svg class="rope" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="ropeClip"><ellipse cx="50" cy="50" rx="40" ry="49"/></clipPath></defs>'+
-  '<g clip-path="url(#ropeClip)">'+lines+twist+fibers+'</g>'+
-  '<ellipse cx="50" cy="50" rx="40" ry="49" fill="none" stroke="#8a6535" stroke-width="3.6"/>'+
-  '<ellipse cx="50" cy="50" rx="40" ry="49" fill="none" stroke="#5f4420" stroke-width="3.6" stroke-dasharray="2.4 3.6" opacity=".7"/>'+
-  '<g><circle cx="50" cy="47" r="6.4" fill="#b98a4e" stroke="#6e4f24" stroke-width="1.6"/>'+
-  '<path d="M44 43 Q50 38 56 43 M44 51 Q50 56 56 51 M47 41 Q44 47 47 53 M53 41 Q56 47 53 53" fill="none" stroke="#6e4f24" stroke-width="1.5"/>'+
-  '<path d="M46 53 Q42 64 44 74 M54 53 Q58 64 56 74" fill="none" stroke="#a97c42" stroke-width="3.2" stroke-linecap="round"/>'+
-  '<path d="M46 53 Q42 64 44 74 M54 53 Q58 64 56 74" fill="none" stroke="#6e4f24" stroke-width="3.2" stroke-dasharray="2 3.2" opacity=".65"/></g></svg>';
+  // 橫向纏繞繩（微弧，像繞身綁住）
+  [20,47,74].forEach(y=>paths.push("M6 "+y+" Q50 "+(y+8)+" 94 "+y));
+  // 中央與兩側縱繩
+  paths.push("M50 0 L50 100");
+  paths.push("M15 2 Q9 50 15 98");
+  paths.push("M85 2 Q91 50 85 98");
+  const layer=(d,w,c,extra)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(extra||"")+'/>';
+  let ropes="";
+  paths.forEach(d=>{
+    ropes+=layer(d,8.6,"#3a2410");                                   // 接觸陰影/深描邊
+    ropes+=layer(d,6.6,"#a97c42");                                   // 繩本體
+    ropes+=layer(d,6.6,"#6e4f24",' stroke-dasharray="1.7 4.4" opacity=".55"'); // 扭股溝紋
+    ropes+=layer(d,2.3,"#e3c184",' opacity=".6"');                   // 圓柱中央高光
+  });
+  // 繩結（立體漸層＋溝紋）
+  const knot=(cx,cy,r)=>'<g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#knotGrad)" stroke="#3a2410" stroke-width="1.6"/>'
+    +'<path d="M'+(cx-r*.8)+' '+(cy-r*.45)+' Q'+cx+' '+(cy-r*1.05)+' '+(cx+r*.8)+' '+(cy-r*.45)
+    +' M'+(cx-r*.8)+' '+(cy+r*.45)+' Q'+cx+' '+(cy+r*1.05)+' '+(cx+r*.8)+' '+(cy+r*.45)
+    +' M'+(cx-r*.4)+' '+(cy-r*.85)+' Q'+(cx-r*.85)+' '+cy+' '+(cx-r*.4)+' '+(cy+r*.85)
+    +' M'+(cx+r*.4)+' '+(cy-r*.85)+' Q'+(cx+r*.85)+' '+cy+' '+(cx+r*.4)+' '+(cy+r*.85)
+    +'" fill="none" stroke="#5f4420" stroke-width="1.5"/></g>';
+  // 底部繩尾＋散鬚
+  const tails=["M46 56 Q40 70 42 86","M54 56 Q60 70 58 86"].map(d=>
+    layer(d,7.4,"#3a2410")+layer(d,5.6,"#a97c42")
+    +layer(d,5.6,"#6e4f24",' stroke-dasharray="1.6 4" opacity=".55"')
+    +layer(d,1.9,"#e3c184",' opacity=".6"')).join("");
+  let fray="";
+  [[42,86],[58,86]].forEach(([x,y])=>{for(let i=-2;i<=2;i++)
+    fray+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+i*2.2)+'" y2="'+(y+6.5)+'" stroke="#c9a35e" stroke-width="1.1" stroke-linecap="round"/>';});
+  return '<svg class="rope" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>'
+  +'<clipPath id="ropeClip"><ellipse cx="50" cy="50" rx="43" ry="50"/></clipPath>'
+  +'<radialGradient id="knotGrad" cx="38%" cy="32%" r="80%"><stop offset="0%" stop-color="#dcbc7f"/><stop offset="55%" stop-color="#a97c42"/><stop offset="100%" stop-color="#54381a"/></radialGradient></defs>'
+  +'<g clip-path="url(#ropeClip)">'+ropes+tails+fray+'</g>'
+  +knot(50,47,8.6)+knot(23,33,5.6)+knot(77,33,5.6)+knot(23,61,5.6)+knot(77,61,5.6)
+  +'</svg>';
 }
 function basinSVG(){
   return '<svg class="basin" viewBox="0 0 200 62" aria-hidden="true">'+
@@ -278,9 +304,9 @@ function basinSVG(){
   '<ellipse cx="64" cy="13" rx="20" ry="3.4" fill="#eaf7fd" opacity=".75"/><ellipse cx="136" cy="16" rx="26" ry="3.8" fill="#eaf7fd" opacity=".55"/></svg>';
 }
 function candleHTML(side,lit){
-  let sparks="";for(let i=0;i<7;i++){sparks+='<span class="spark" style="left:'+(4+i*2)+'px;--dx:'+((i-3)*7)+'px;animation-delay:'+(i*0.24)+'s"></span>';}
+  let sparks="";for(let i=0;i<7;i++){sparks+='<span class="spark" style="left:'+(26+i*3)+'px;--dx:'+((i-3)*10)+'px;animation-delay:'+(i*0.24)+'s"></span>';}
   return '<button type="button" class="candle-btn '+side+(lit?" lit":"")+'" data-candle="'+side+'" aria-pressed="'+(!!lit)+'" aria-label="'+(side==="left"?"左邊蠟燭":"右邊蠟燭")+(lit?"，已點燃，點按熄滅":"，已熄滅，點按點燃")+'">'+
-  '<span class="glow"></span><span class="flame"></span>'+sparks+'<span class="wax"></span><span class="holder"></span></button>';
+  '<span class="glow"></span><span class="flame"></span>'+sparks+'<span class="wax"></span><span class="holder"></span><span class="candle-label">'+(lit?"燃燒中":"點燭")+'</span></button>';
 }
 function renderTabs(){
   const activeCount=state.petitions.filter(p=>p.status==="active").length;
@@ -493,27 +519,20 @@ setInterval(()=>{
   }
 },30000);
 
-function accordionHTML(a,activeThreats){
-  const offered=[];
-  if(a.water)offered.push("水");
-  if(a.candleLeft&&a.candleRight)offered.push("蠟燭");else if(a.candleLeft||a.candleRight)offered.push("一支蠟燭");
-  if(a.lily)offered.push("百合");
-  if(a.bread)offered.push("麵包");
+function altarTabsHTML(a,activeThreats){
+  const offeredCount=(a.water?1:0)+((a.candleLeft||a.candleRight)?1:0)+(a.lily?1:0)+(a.bread?1:0);
   const items=[
-    ["offer","獻禮",offered.length?offered.join("、")+"已獻上":"尚未獻禮",
+    ["offer","獻禮",offeredCount?"已獻 "+offeredCount+" 項":"尚未獻禮",
       OFFER_SWITCHES.map(([k,n,d])=>switchHTML(k,n,d,k==="candle"?(a.candleLeft&&a.candleRight):a[k])).join("")],
-    ["threat","威脅",activeThreats.length?activeThreats.map(([,n])=>n+"中").join("、"):"未使用威脅",
+    ["threat","威脅",activeThreats.length?"進行中 "+activeThreats.length+" 項":"未使用",
       THREAT_SWITCHES.map(([k,n,d])=>switchHTML(k,n,d,a[k])).join("")],
-    ["dice","尋求指引","擲指引骰，請聖安東尼指引",diceHTML()]
+    ["dice","尋求指引","擲指引骰",diceHTML()]
   ];
-  return '<div class="accordion">'+items.map(([key,title,sub,content])=>{
-    const open=openPanel===key;
-    return '<div class="acc-item"><button type="button" class="acc-btn" data-acc="'+key+'" aria-expanded="'+open+'" aria-controls="acc-panel-'+key+'">'
-      +'<span class="acc-txt"><span class="acc-title">'+title+'</span><div class="acc-sub">'+esc(sub)+'</div></span>'
-      +'<span class="acc-arrow" aria-hidden="true">▾</span></button>'
-      +(open?'<div class="acc-panel" id="acc-panel-'+key+'">'+content+'</div>':"")
-      +'</div>';
-  }).join("")+'</div>';
+  const cur=items.find(([k])=>k===openPanel)||items[0];
+  return '<div class="seg-wrap"><div class="seg-tabs" role="tablist" aria-label="獻禮、威脅與尋求指引">'
+    +items.map(([key,title,sub])=>'<button type="button" class="seg-btn" role="tab" data-segtab="'+key+'" aria-selected="'+(cur[0]===key)+'">'
+      +'<span class="seg-title">'+title+'</span><span class="seg-sub">'+esc(sub)+'</span></button>').join("")
+    +'</div><div class="seg-panel" role="tabpanel" aria-label="'+cur[1]+'">'+cur[3]+'</div></div>';
 }
 function renderAltar(){
   const a=state.altar,rem=reminderInfo();
@@ -538,7 +557,7 @@ function renderAltar(){
   '</div>'+
   (a.thirteenReminder&&rem.today?'<div class="reminder-card" role="status">'+esc(rem.todayText)+'</div>':"")+
   (activeThreats.length?'<div class="card threat-card"><h2>威脅進行中</h2>'+activeThreats.map(([k,n])=>'<div class="switch-row"><div class="txt"><div class="name">'+n+'中</div><div class="desc">事成之後，記得解除並還願。</div></div><button type="button" class="btn small" data-release="'+k+'">解除</button></div>').join("")+'</div>':"")+
-  accordionHTML(a,activeThreats)+
+  altarTabsHTML(a,activeThreats)+
   '<div style="height:14px"></div><button type="button" class="btn primary wide" data-goto="petition">寫下請願，壓在聖像之下</button>'+
   '</section>';
 }
@@ -686,8 +705,8 @@ function bind(){
   document.querySelectorAll("[data-offer]").forEach(btn=>btn.addEventListener("click",()=>{enlargedOffer=btn.dataset.offer;render();}));
   const big=document.querySelector("[data-offer-big]");
   if(big)big.addEventListener("click",()=>{enlargedOffer=null;render();});
-  document.querySelectorAll("[data-acc]").forEach(btn=>btn.addEventListener("click",()=>{
-    openPanel=openPanel===btn.dataset.acc?null:btn.dataset.acc;render();
+  document.querySelectorAll("[data-segtab]").forEach(btn=>btn.addEventListener("click",()=>{
+    openPanel=btn.dataset.segtab;render();
   }));
   document.querySelectorAll("[data-release]").forEach(btn=>btn.addEventListener("click",()=>setThreat(btn.dataset.release,false)));
   document.querySelectorAll("[data-goto]").forEach(btn=>btn.addEventListener("click",()=>{tab=btn.dataset.goto;render();window.scrollTo(0,0);}));
