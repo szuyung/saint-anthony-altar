@@ -53,7 +53,7 @@ textarea{min-height:80px;resize:vertical}
 .empty{color:var(--muted);text-align:center;padding:16px 0}
 /* 底部五分頁 */
 nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav#tabs .inner{max-width:42rem;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav#tabs .inner{max-width:42rem;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
 nav#tabs button{position:relative;background:none;border:none;padding:9px 2px 8px;font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px}
 nav#tabs button .ico{font-size:1.25rem;line-height:1.2}
 nav#tabs button[aria-selected="true"]{color:var(--accent);font-weight:700}
@@ -145,10 +145,7 @@ nav#tabs .count.gold{background:var(--gold)}
 .day-cell.done .dnum{color:#fff8e8}
 .day-cell.focus{outline:2px solid var(--accent);outline-offset:1px}
 .day-cell.missed{border-color:var(--danger);color:var(--danger)}
-details.prayer{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;box-shadow:var(--shadow)}
-details.prayer summary{cursor:pointer;font-family:"Noto Serif TC","Songti TC",serif;font-size:1.05rem;color:var(--accent)}
-details.prayer .occasion{color:var(--muted);font-size:.85rem;margin-top:2px}
-details.prayer p{white-space:pre-line;margin:10px 0 4px}
+details.thanks-form summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-family:"Noto Serif TC","Songti TC",serif;font-size:1.05rem;font-weight:700;color:var(--accent)}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1}
 /* 行星時與指引骰（祭壇頁） */
 button{min-height:48px}
@@ -196,13 +193,6 @@ const NOVENA_PRAYERS=[
 "聖安東尼，請為我轉求智慧，讓我在抉擇時分辨輕重，說合宜的話，做正確的事。阿們。",
 "聖安東尼，請賜我內心的平安。把焦慮交託給天主，相信一切都在祂的照顧之中。阿們。",
 "聖安東尼，感謝你九天來的陪伴與轉求。我願履行承諾、行善還願，並把一切交託給天主。阿們。"];
-const PRAYERS=[
-["尋回失物祈禱文","遺失物品時","親愛的聖安東尼，你是尋回失物的主保。\n我遺失了重要的東西，心中焦急不安。\n請你轉求天主，開啟我的眼睛與記憶，\n讓我能找回所失去的，也找回內心的平安。\n若尋回，我願以行善還願，感謝這份恩惠。阿們。"],
-["為愛情祈禱","尋找伴侶或修復關係時","聖安東尼，請為我的愛情轉求。\n若我正在等待合適的人，請預備我的心，\n使我成為值得被愛、也懂得愛人的人；\n若關係受了傷，請醫治誤會與裂痕，\n讓真誠與體諒重新回到我們之間。阿們。"],
-["為尋人祈禱","思念遠方的人時","聖安東尼，我思念一個失去聯絡的人。\n請你護佑他平安健康，\n若天主願意，讓我們有重逢的一天；\n在此之前，保守我的心不被憂傷淹沒，\n把他交託在天主的照顧裡。阿們。"],
-["週二敬禮祈禱","每週二敬禮日","聖安東尼，在這敬禮你的星期二，\n我把今天的意向恭敬地託付給你。\n請為我轉求所需的恩寵，\n也教我像你一樣，樂於幫助貧困的人。阿們。"],
-["感恩還願祈禱","請願應驗之後","聖安東尼，感謝你的轉求，\n我的祈禱得到了回應。\n我願履行所許的承諾，並以行善回報，\n讓更多人因我的感謝而受益。阿們。"],
-["九日敬禮每日祈禱","九日敬禮期間","聖安東尼，我願以九天的祈禱，\n把我的意向恭敬地呈獻給你。\n請陪伴我走完這九天：\n信德、望德、愛德、謙遜、忍耐、純潔、智慧、平安，\n最後以感恩與交託完成這趟旅程。阿們。"]];
 const OFFER_SWITCHES=[
 ["water","獻水","清水一杯，象徵潔淨與生命"],
 ["candle","獻蠟燭","點燃左右兩支蠟燭，獻上光明"],
@@ -213,9 +203,9 @@ const THREAT_SWITCHES=[
 ["bound","綁縛","以麻繩綁縛聖像，提醒他盡快相助","聖像已被綁縛。事成之後，記得為他鬆綁。","麻繩已解開，謝謝聖安東尼。"],
 ["inverted","倒置水中","將聖像倒置於水盆之中","聖像已倒置水中。事成之後，記得扶正他。","聖像已扶正，謝謝聖安東尼。"],
 ["babyTaken","拿走聖嬰","拿走聖嬰在一旁面壁，事成歸還","聖嬰已被拿走面壁。事成之後，記得歸還聖嬰。","聖嬰已歸還，謝謝聖安東尼。"]];
-const TABS=[["altar","祭壇","🕯️"],["petition","請願","✉️"],["novena","九日敬禮","📿"],["prayers","祈禱文","📖"],["thanks","還願","🌸"]];
+const TABS=[["altar","祭壇","🕯️"],["petition","請願與還願","✉️"],["novena","九日敬禮","📿"]];
 
-let tab="altar", diceQuestion="", enlargedOffer=null, petitionCategory="lost", thanksKind="flowers", focusDay=null, confirmKey=null, toastTimer=null;
+let tab="altar", diceQuestion="", enlargedOffer=null, petitionCategory="lost", thanksKind="flowers", focusDay=null, confirmKey=null, toastTimer=null, thanksFormOpen=false;
 let state=load();
 function defaultState(){return{altar:{water:false,candleLeft:false,candleRight:false,lily:false,bread:false,facingWall:false,bound:false,inverted:false,babyTaken:false,thirteenReminder:true},petitions:[],novenas:[],thanksgivings:[],planetaryLocation:{name:"臺北",lat:25.033,lon:121.565,tz:"Asia/Taipei",custom:false},diceRolls:[]};}
 function migrate(p){
@@ -555,7 +545,7 @@ function petitionCard(p){
 function renderPetition(){
   const a=state.altar,rem=reminderInfo();
   const groups=[["active","進行中"],["answered","已應驗，待還願"],["thanked","已還願"]];
-  return '<section class="page active" aria-label="請願">'+
+  return '<section class="page active" aria-label="請願與還願">'+
   '<div class="card"><h2>敬禮提醒</h2>'+
     switchHTML("thirteenReminder","週二／13日敬禮提醒",rem.today?rem.todayText:rem.nextText,a.thirteenReminder,true)+
   '</div>'+
@@ -570,7 +560,7 @@ function renderPetition(){
     const list=state.petitions.filter(p=>p.status===status);
     return '<div class="card"><h2>'+title+'（'+list.length+'）</h2>'+
       (list.length?list.map(petitionCard).join(""):'<p class="empty">目前沒有'+title+'的請願紙條</p>')+'</div>';
-  }).join("")+'</section>';
+  }).join("")+thanksHTML()+'</section>';
 }
 function renderNovena(){
   const nov=activeNovena();let html='<section class="page active" aria-label="九日敬禮">';
@@ -610,27 +600,14 @@ function renderNovena(){
   html+='<div class="card"><h2>歷史紀錄</h2>'+(history.length?history.map(n=>{
     const done=n.days.filter(d=>d.checkedAt).length;
     return '<div class="item"><strong>'+esc(n.intention)+'</strong><span class="badge '+(n.status==="completed"?"answered":"thanked")+'">'+(n.status==="completed"?"已完成":"已結束")+'</span>'+
-    '<div class="muted small">'+fmtDate(n.startDate+"T00:00:00")+' 起 · 完成 '+done+' / 9 天</div></div>';
+    '<div class="muted small">'+fmtDate(n.startDate+"T00:00:00")+' 起 · 完成 '+done+' / 9 天</div>'+
+    (n.status==="completed"?'<div class="actions"><button type="button" class="btn small" data-goto="petition">前往還願，獻花施捨謝恩</button></div>':"")+'</div>';
   }).join(""):'<p class="empty">尚無歷史紀錄</p>')+'</div></section>';
   return html;
 }
-function renderPrayers(){
-  return '<section class="page active" aria-label="祈禱文">'+
-  '<div class="card"><h2>祈禱文庫</h2><p class="muted" style="margin-top:0">挑一篇適合你現在處境的祈禱文，慢慢唸，唸完靜默片刻，把意向交託給聖安東尼轉求。</p></div>'+
-  PRAYERS.map(([title,occasion,text])=>'<details class="prayer"><summary>'+esc(title)+'</summary><div class="occasion">'+esc(occasion)+'</div><p>'+esc(text)+'</p></details>').join("")+
-  '</section>';
-}
-function renderThanks(){
+function thanksHTML(){
   const linkable=state.petitions.filter(p=>p.status!=="thanked");
-  return '<section class="page active" aria-label="還願">'+
-  '<div class="card"><h2>還願</h2><form id="thanksForm">'+
-    '<label>還願方式</label><div class="pills" role="group" aria-label="還願方式">'+
-      Object.entries(THANKS_KINDS).map(([k,n])=>'<button type="button" class="pill" data-thanks-kind="'+k+'" aria-pressed="'+(thanksKind===k)+'">'+n+'</button>').join("")+'</div>'+
-    '<label for="tPetition">對應請願（可不選）</label><select id="tPetition"><option value="">不連結</option>'+
-      linkable.map(p=>'<option value="'+p.id+'">'+esc((CATEGORIES[p.category]||"")+"："+p.content.slice(0,26))+'</option>').join("")+'</select>'+
-    '<label for="tNote">備註</label><input id="tNote" type="text" placeholder="寫下感謝的話">'+
-    '<div style="height:12px"></div><button type="submit" class="btn primary wide">記錄還願</button></form></div>'+
-  '<div class="card"><h2>還願紀錄（'+state.thanksgivings.length+'）</h2>'+
+  return '<div class="card"><h2>還願紀錄（'+state.thanksgivings.length+'）</h2>'+
   (state.thanksgivings.length?state.thanksgivings.map(t=>{
     const linked=state.petitions.find(p=>p.id===t.petitionId);
     const delKey="del-thanks-"+t.id;
@@ -642,15 +619,22 @@ function renderThanks(){
         ?'<button type="button" class="btn small danger" data-del-thanks-confirm="'+t.id+'">確定刪除？</button><button type="button" class="btn small" data-cancel>取消</button>'
         :'<button type="button" class="btn small danger" data-del-thanks="'+t.id+'">刪除</button>')+'</div></div>';
   }).join(""):'<p class="empty">尚無還願紀錄</p>')+'</div>'+
+  '<div class="card"><details class="thanks-form" id="thanksDetails"'+(thanksFormOpen?" open":"")+'><summary>獨立記錄一次還願</summary><form id="thanksForm">'+
+    '<label>還願方式</label><div class="pills" role="group" aria-label="還願方式">'+
+      Object.entries(THANKS_KINDS).map(([k,n])=>'<button type="button" class="pill" data-thanks-kind="'+k+'" aria-pressed="'+(thanksKind===k)+'">'+n+'</button>').join("")+'</div>'+
+    '<label for="tPetition">對應請願（可不選）</label><select id="tPetition"><option value="">不連結</option>'+
+      linkable.map(p=>'<option value="'+p.id+'">'+esc((CATEGORIES[p.category]||"")+"："+p.content.slice(0,26))+'</option>').join("")+'</select>'+
+    '<label for="tNote">備註</label><input id="tNote" type="text" placeholder="寫下感謝的話">'+
+    '<div style="height:12px"></div><button type="submit" class="btn primary wide">記錄還願</button></form></details></div>'+
   '<div class="card"><h2>資料備份</h2><p class="muted small" style="margin-top:0">請願、敬禮與還願紀錄只保存在你自己的瀏覽器裡，不會上傳到任何地方。換裝置或清除瀏覽器資料前，建議先匯出備份。</p>'+
   '<div class="row"><button type="button" class="btn" id="exportBtn">匯出備份</button><button type="button" class="btn" id="importBtn">匯入備份</button>'+
   (confirmKey==="clear-all"?'<button type="button" class="btn danger" id="clearConfirmBtn">確定清除全部？</button>':'<button type="button" class="btn danger" id="clearBtn">清除全部資料</button>')+'</div>'+
-  '<input type="file" id="importFile" accept="application/json" hidden></div></section>';
+  '<input type="file" id="importFile" accept="application/json" hidden></div>';
 }
 function render(){
   renderTabs();
   const app=document.getElementById("app");
-  app.innerHTML=tab==="altar"?renderAltar():tab==="petition"?renderPetition():tab==="novena"?renderNovena():tab==="prayers"?renderPrayers():renderThanks();
+  app.innerHTML=tab==="altar"?renderAltar():tab==="petition"?renderPetition():renderNovena();
   bind();
 }
 function setThreat(key,on){
@@ -735,6 +719,8 @@ function bind(){
   }));
   const dayNote=document.getElementById("dayNote");
   if(dayNote)dayNote.addEventListener("change",()=>{const nov=activeNovena();if(nov){nov.days[focusDay].note=dayNote.value;save();}});
+  const td=document.getElementById("thanksDetails");
+  if(td)td.addEventListener("toggle",()=>{thanksFormOpen=td.open;});
   const tf=document.getElementById("thanksForm");
   if(tf)tf.addEventListener("submit",e=>{
     e.preventDefault();
